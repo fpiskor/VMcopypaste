@@ -9,4 +9,4 @@ INSTRUCTIONS
 3. Press F6 and click inside the VM console when prompted. (IMPORTANT: For this step, the active window SHOULD NOT BE THE VM console window (VMWare Workstation (or VCSA vSphere) or VirtualBox) before pressing F6 !!!)
 4. To interrupt/kill the pasting script press F7. The script will then have to be manually relaunched by double-clicking it.
 
-The script will countinue running for the current user session unless killed by pressing F7.
+The script will countinue running for the current user session, which is indicated by the system tray icon unless killed by pressing F7.
