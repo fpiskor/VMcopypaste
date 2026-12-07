@@ -4,10 +4,11 @@
 
 MsgBox(
     "UPUTE ZA KORIŠTENJE:`n`n"
-    "1. Pritisnite F6 nakon kopiranja teksta i kliknite unutar VM konzole kada se to zatraži.`n"
+    "1. Kopirajte željeni tekst, pritisnite F6 i kada se to zatraži unutar 5 sekundi kliknite u VM konzolu.`n"
     "VAŽNO: Prije pritiska na F6, aktivni prozor NE SMIJE biti VM konzola (VMware Workstation, VCSA vSphere ili VirtualBox)!`n`n"
     "2. Za prekid/zaustavljanje skripte pritisnite F7.`n"
-    "(Nakon prekida skriptu morate ponovno ručno pokrenuti dvostrukim klikom !!!)",
+    "(Nakon prekida skriptu morate ponovno ručno pokrenuti dvostrukim klikom !!!)`n"
+	"Dok ne prekinete skriptu, bit će aktivna u system trayu !",
     "Upute za korištenje skripte",
     "Iconi"
 )
@@ -18,11 +19,11 @@ F6::{
     text := A_Clipboard
 
     if (text = "") {
-        MsgBox "Clipboard is empty!"
+        MsgBox "Prazan Clipboard, molim kopirajte neki tekst!"
         return
     }
 
-    ToolTip "Click inside the VMware/Vbox Console! Pasting in 5s..."
+    ToolTip "Kliknite unutar VMware/Vbox Console! Ljepljenje za 5s..."
     Sleep 5000
     ToolTip
 
@@ -52,7 +53,7 @@ F6::{
             "Short")
 
         if (info = -1) {
-            ToolTip "Nepodržan char: " char
+            ToolTip "Nepodržan znak: " char
             Sleep 500
             continue
         }
@@ -93,11 +94,11 @@ F6::{
         Sleep delay
     }
 
-    ToolTip "Paste complete!"
+    ToolTip "Ljepljenje završeno!"
     Sleep 1500
     ToolTip
 }
 
 F7::ExitApp
 
-; made by FPiskor
+; FPiskor
