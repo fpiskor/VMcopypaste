@@ -1,6 +1,8 @@
 ﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 
+; aos i aoos skripta za vm fpiskor
+
 MsgBox(
     "UPUTE ZA KORIŠTENJE:`n`n"
     "1. Kopirajte željeni tekst, pritisnite F6 i kada se to zatraži unutar 5 sekundi kliknite u VM konzolu.`n"
@@ -11,6 +13,8 @@ MsgBox(
     "Upute za korištenje skripte",
     "Iconi"
 )
+
+OnExit(izlaz)
 
 delay := 60
 SetKeyDelay 10, 25
@@ -111,3 +115,8 @@ F6::{
 }
 
 F7::ExitApp
+
+izlaz(ExitReason, ExitCode) {
+TrayTip "Skripta prekinuta", "VMcopypaste", "Iconi"
+Sleep 1500
+}
