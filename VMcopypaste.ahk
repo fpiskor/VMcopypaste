@@ -1,5 +1,4 @@
-﻿
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 
 MsgBox(
@@ -8,12 +7,13 @@ MsgBox(
     "VAŽNO: Prije pritiska na F6, aktivni prozor NE SMIJE biti VM konzola (VMware Workstation, VCSA vSphere ili VirtualBox)!`n`n"
     "2. Za prekid/zaustavljanje skripte pritisnite F7.`n"
     "(Nakon prekida skriptu morate ponovno ručno pokrenuti dvostrukim klikom !!!)`n"
-	"Dok ne prekinete skriptu, bit će aktivna u system trayu !",
+    "Dok ne prekinete skriptu, bit će aktivna u system trayu !",
     "Upute za korištenje skripte",
     "Iconi"
 )
 
 delay := 60
+SetKeyDelay 10, 25
 
 F6::{
     text := A_Clipboard
@@ -27,7 +27,9 @@ F6::{
     Sleep 5000
     ToolTip
 
-    hkl := DllCall("GetKeyboardLayout", "UInt", 0, "Ptr")
+    hkl := DllCall("LoadKeyboardLayoutW", "Str", "0000041A", "UInt", 1, "Ptr")
+    if (!hkl)
+        hkl := DllCall("GetKeyboardLayout", "UInt", 0, "Ptr")
 
     for char in StrSplit(text) {
 
@@ -46,7 +48,6 @@ F6::{
             continue
         }
 
-        ; convert character to virtual key with HR layout
         info := DllCall("VkKeyScanExW",
             "UShort", Ord(char),
             "Ptr", hkl,
@@ -61,7 +62,6 @@ F6::{
         vk := info & 0xFF
         mods := (info >> 8) & 0xFF
 
-        ; convert virtual key to physical scan code
         sc := DllCall("MapVirtualKeyExW",
             "UInt", vk,
             "UInt", 0,
@@ -71,11 +71,14 @@ F6::{
         if (!sc)
             continue
 
-        if (mods & 2)
-            SendEvent "{Ctrl down}"
-
-        if (mods & 4)
-            SendEvent "{Alt down}"
+        if ((mods & 6) = 6) {
+            SendEvent "{vkA5 down}"
+        } else {
+            if (mods & 2)
+                SendEvent "{Ctrl down}"
+            if (mods & 4)
+                SendEvent "{Alt down}"
+        }
 
         if (mods & 1)
             SendEvent "{Shift down}"
@@ -85,11 +88,19 @@ F6::{
         if (mods & 1)
             SendEvent "{Shift up}"
 
-        if (mods & 4)
-            SendEvent "{Alt up}"
+        if ((mods & 6) = 6) {
+            SendEvent "{vkA5 up}"
+        } else {
+            if (mods & 4)
+                SendEvent "{Alt up}"
+            if (mods & 2)
+                SendEvent "{Ctrl up}"
+        }
 
-        if (mods & 2)
-            SendEvent "{Ctrl up}"
+        if (char = "^" || char = "~" || char = "``") {
+            Sleep 20
+            SendEvent "{Space}"
+        }
 
         Sleep delay
     }
@@ -100,5 +111,3 @@ F6::{
 }
 
 F7::ExitApp
-
-; FPiskor
