@@ -4,7 +4,7 @@ AutoHotkey script for copying and pasting between the host and the VM's without 
 INSTRUCTIONS
 =============
 
-1. Launch the .exe file (Download it from: [Releases -> VMcopypaste -> VMcopypaste.exe](https://github.com/fpiskor/VMcopypaste/releases/tag/v1))
+1. Launch the .exe file (Download it from: [Releases -> VMcopypaste -> VMcopypaste.exe](https://github.com/fpiskor/VMcopypaste/releases/tag/v1.1))
 2. Copy the text you want to paste into the VM.
 3. Press F6 and click inside the VM console when prompted. (IMPORTANT: For this step, the active window SHOULD NOT BE THE VM console window (VMWare Workstation (or VCSA vSphere) or VirtualBox) before pressing F6 !!!)
 4. To interrupt/kill the pasting script press F7. The script will then have to be manually relaunched by double-clicking it.
