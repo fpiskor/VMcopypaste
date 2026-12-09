@@ -101,10 +101,18 @@ F6::{
                 SendEvent "{Ctrl up}"
         }
 
-        if (char = "^" || char = "~" || char = "``") {
-            Sleep 20
-            SendEvent "{Space}"
-        }
+if (char = "^" || char = "~") {
+    Sleep 20
+    SendEvent "{Space}"
+}
+else if (char = "``") {
+    nextChar := (i < chars.Length) ? chars[i + 1] : ""
+    if (nextChar != "`n" && nextChar != "`r") {
+        Sleep 20
+        SendEvent "{Space}"
+    }
+}
+
 
         Sleep delay
     }
