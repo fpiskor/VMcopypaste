@@ -1,4 +1,4 @@
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 #SingleInstance Force
 
 ; aos i aoos skripta za vm fpiskor
@@ -35,7 +35,8 @@ F6::{
     if (!hkl)
         hkl := DllCall("GetKeyboardLayout", "UInt", 0, "Ptr")
 
-    for char in StrSplit(text) {
+    chars := StrSplit(text)
+    for i, char in chars {
 
         if (char = "`r")
             continue
